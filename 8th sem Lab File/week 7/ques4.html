@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Day of the Week Finder</title>
+</head>
+<body>
+  <h2>Find the Day of the Week</h2>
+  <button onclick="findDay()">Enter Day</button>
+  <p id="result"></p>
+
+  <script>
+    function findDay() {
+      let dayInput = parseInt(prompt("Enter a day number (1–31):"), 10);
+      if (dayInput >= 1 && dayInput <= 31) {
+        let date = new Date(2026, 2, dayInput);
+        console.log(date)
+
+        let weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        let dayOfWeek = weekdays[date.getDay()];
+
+        document.getElementById("result").textContent =
+          "Day " + dayInput + " falls on a " + dayOfWeek;
+      } else {
+        document.getElementById("result").textContent =
+          "Invalid input! Please enter a number between 1 and 31.";
+      }
+    }
+  </script>
+</body>
+</html>

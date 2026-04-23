@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ABC.COM - Welcome</title>
+</head>
+<body>
+
+    <h2>Welcome to ABC.COM</h2>
+    
+    <p>
+        ABC.COM is a leading platform providing quality content,
+        innovative solutions, and excellent services to users worldwide.
+    </p>
+
+    <!-- Pass name to page3 using hidden field -->
+    <form action="page3.html" method="get">
+        <input type="hidden" name="username" value="">
+        <input type="submit" value="Next">
+    </form>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get("username");
+
+        document.querySelector("input[name='username']").value = name;
+    </script>
+
+</body>
+</html>

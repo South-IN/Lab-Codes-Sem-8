@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ABC.COM - User Page</title>
+</head>
+<body>
+
+    <h2>Thank You for Visiting ABC.COM</h2>
+
+    <p id="displayName"></p>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get("username");
+        document.getElementById("displayName").innerHTML =
+            "Hello, " + name + "! Welcome to ABC.COM.";
+    </script>
+
+</body>
+</html>

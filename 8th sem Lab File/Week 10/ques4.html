@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Year Calendar</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+
+        .calendar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .month {
+            border: 1px solid #ccc;
+            margin: 10px;
+            padding: 10px;
+            background: white;
+            width: 250px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        td {
+            padding: 5px;
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        function generateCalendar() {
+            let year = document.getElementById("year").value;
+            if (year === "") {
+                alert("Please enter a year!");
+                return;
+            }
+
+            const months = [
+                "January", "February", "March", "April",
+                "May", "June", "July", "August",
+                "September", "October", "November", "December"
+            ];
+
+            let output = "";
+
+            for (let m = 0; m < 12; m++) {
+
+                let firstDay = new Date(year, m, 1).getDay();
+                let daysInMonth = new Date(year, m + 1, 0).getDate();
+
+                output += `<div class="month">`;
+                output += `<h3>${months[m]}</h3>`;
+                output += `<table border="1">`;
+                output += `<tr>
+                            <th>Sun</th><th>Mon</th><th>Tue</th>
+                            <th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+                           </tr><tr>`;
+
+                // Empty cells before first day
+                for (let i = 0; i < firstDay; i++) {
+                    output += "<td></td>";
+                }
+
+                // Dates
+                for (let d = 1; d <= daysInMonth; d++) {
+                    if ((firstDay + d - 1) % 7 === 0) {
+                        output += "</tr><tr>";
+                    }
+                    output += `<td>${d}</td>`;
+                }
+
+                output += "</tr></table></div>";
+            }
+
+            document.getElementById("calendar").innerHTML = output;
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Yearly Calendar</h2>
+
+Enter Year: 
+<input type="number" id="year" placeholder="e.g. 2026">
+<button onclick="generateCalendar()">Show Calendar</button>
+
+<div id="calendar" class="calendar"></div>
+
+</body>
+</html>

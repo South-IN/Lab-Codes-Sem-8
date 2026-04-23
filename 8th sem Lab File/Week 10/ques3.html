@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Enhancements</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+
+        img {
+            width: 200px;
+            margin: 20px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .animate {
+            transform: rotate(360deg) scale(1.5);
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+
+    <script>
+        function changeImage(img) {
+            img.dataset.original = img.src;
+            img.src = "https://placehold.co/600x400";
+        }
+
+        function restoreImage(img) {
+            img.src = img.dataset.original;
+        }
+
+        function animateImage(img) {
+            img.classList.add("animate");
+
+            setTimeout(() => {
+                img.classList.remove("animate");
+            }, 500);
+        }
+
+        function goToPage() {
+            let url = document.getElementById("menu").value;
+            if (url !== "") {
+                window.location.href = url;
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Web Page Enhancements</h2>
+
+
+
+<!-- Click Animation Image -->
+<img 
+    src="https://placehold.co/400x600"
+    onclick="animateImage(this)"
+    onmouseover="changeImage(this)"
+    onmouseout="restoreImage(this)"
+>
+
+<br><br>
+
+<!-- Pull-down Menu -->
+<select id="menu" onchange="goToPage()">
+    <option value="">Select a Page</option>
+    <option value="https://www.w3schools.com/">W3Schools</option>
+    <option value="https://www.wikipedia.org/">Wikipedia</option>
+    <option value="https://github.com/South-IN">GitHub</option>
+</select>
+
+</body>
+</html>

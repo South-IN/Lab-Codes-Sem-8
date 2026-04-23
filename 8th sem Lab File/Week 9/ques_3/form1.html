@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        .btn {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 8px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            let name = document.forms["myForm"]["name"].value;
+            let age = document.forms["myForm"]["age"].value;
+            let result = "";
+
+            if (name == "" || age == "") {
+                result = "All fields are required!";
+            } 
+            else if (age < 1 || age > 100) {
+                result = "Enter valid age (1-100)";
+            } 
+            else {
+                result = "Form submitted successfully!";
+            }
+
+            document.getElementById("result").innerHTML = result;
+            return false;
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Student Form</h2>
+
+<form name="myForm" onsubmit="return validateForm()">
+    Name: <input type="text" name="name"><br>
+    Age: <input type="number" name="age"><br><br>
+
+    <input type="submit" value="Submit" class="btn">
+</form>
+
+<p id="result"></p>
+
+</body>
+</html>
